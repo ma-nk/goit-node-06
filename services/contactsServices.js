@@ -1,47 +1,21 @@
 import Contact from "../models/Contact.js";
 
-async function listContacts() {
-  return await Contact.findAll();
-}
+export const listContacts = (filter) => Contact.findAll({ where: filter });
 
-async function getContactById(contactId) {
-  return await Contact.findByPk(contactId);
-}
+export const getContactById = (filter) => Contact.findOne({ where: filter });
 
-async function removeContact(contactId) {
-  const contact = await getContactById(contactId);
-  if (!contact) {
-    return null;
-  }
-  await Contact.destroy({ where: { id: contactId } });
-  return contact;
-}
+export const removeContact = (filter) => Contact.destroy({ where: filter });
 
-async function addContact(name, email, phone) {
-  return await Contact.create({ name, email, phone });
-}
+export const addContact = (data) => Contact.create(data);
 
-async function updateContact(contactId, data) {
-  const contact = await getContactById(contactId);
-  if (!contact) {
-    return null;
-  }
-  return await contact.update(data);
-}
+export const updateContact = async (filter, data) => {
+  const [count] = await Contact.update(data, { where: filter });
+  if (count === 0) return null;
+  return Contact.findOne({ where: filter });
+};
 
-async function updateStatusContact(contactId, body) {
-  const contact = await getContactById(contactId);
-  if (!contact) {
-    return null;
-  }
-  return await contact.update(body);
-}
-
-export {
-  listContacts,
-  getContactById,
-  removeContact,
-  addContact,
-  updateContact,
-  updateStatusContact,
+export const updateStatusContact = async (filter, data) => {
+  const [count] = await Contact.update(data, { where: filter });
+  if (count === 0) return null;
+  return Contact.findOne({ where: filter });
 };

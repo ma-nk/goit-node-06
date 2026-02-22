@@ -1,13 +1,10 @@
 import express from "express";
-import {
-  getAllContacts,
-  getOneContact,
-  deleteContact,
-  createContact,
-  updateContact,
-  updateStatusContact,
-} from "../controllers/contactsControllers.js";
+
+import contactsControllers from "../controllers/contactsControllers.js";
+
 import validateBody from "../helpers/validateBody.js";
+import authenticate from "../middlewares/authenticate.js";
+
 import {
   createContactSchema,
   updateContactSchema,
@@ -16,20 +13,30 @@ import {
 
 const contactsRouter = express.Router();
 
-contactsRouter.get("/", getAllContacts);
+contactsRouter.use(authenticate);
 
-contactsRouter.get("/:id", getOneContact);
+contactsRouter.get("/", contactsControllers.getAllContacts);
 
-contactsRouter.delete("/:id", deleteContact);
+contactsRouter.get("/:id", contactsControllers.getOneContact);
 
-contactsRouter.post("/", validateBody(createContactSchema), createContact);
+contactsRouter.delete("/:id", contactsControllers.deleteContact);
 
-contactsRouter.put("/:id", validateBody(updateContactSchema), updateContact);
+contactsRouter.post(
+  "/",
+  validateBody(createContactSchema),
+  contactsControllers.createContact
+);
+
+contactsRouter.put(
+  "/:id",
+  validateBody(updateContactSchema),
+  contactsControllers.updateContact
+);
 
 contactsRouter.patch(
   "/:id/favorite",
   validateBody(updateFavoriteSchema),
-  updateStatusContact
+  contactsControllers.updateStatusContact
 );
 
 export default contactsRouter;
