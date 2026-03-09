@@ -11,6 +11,7 @@ const app = express();
 app.use(morgan(":method :url :status :res[content-length] - :response-time ms :req[content-type]"));
 app.use(cors());
 app.use(express.json());
+app.use(express.static("public"));
 
 app.use("/api/auth", authRouter);
 app.use("/api/contacts", contactsRouter);

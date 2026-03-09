@@ -17,6 +17,10 @@ const User = sequelize.define(
       type: DataTypes.ENUM("starter", "pro", "business"),
       defaultValue: "starter",
     },
+    avatarURL: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
     token: {
       type: DataTypes.STRING,
       defaultValue: null,
